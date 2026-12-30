@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen Studio</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand">Qwen Studio</div>
+  <button id="new" class="solid">New chat</button>
+  <input id="find" type="search" placeholder="Search your chats" aria-label="Search your chats">
+  <div id="chats"></div>
+  <div class="foot"><button id="open-settings">Settings</button><button id="theme">Dark</button></div>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Show chats">Chats</button>
+    <button id="name" title="Rename this chat"></button>
+    <label class="pick"><span class="sr">Model</span><select id="model"></select></label>
+    <label class="think" id="think-wrap" title="Slower, but better at hard questions"><input type="checkbox" id="think"> Think first</label>
+    <button id="export">Export</button>
+  </header>
+  <div id="log" tabindex="-1"><div id="messages"></div></div>
+  <button id="down" hidden>Jump to the end</button>
+  <form id="composer">
+    <div id="files"></div>
+    <div class="line">
+      <button type="button" id="attach">Attach</button><input type="file" id="file" multiple hidden>
+      <textarea id="input" rows="1" placeholder="Ask anything" aria-label="Message"></textarea>
+      <button id="send" class="solid">Send</button>
+    </div>
+  </form>
+</main>
+<section id="preview" hidden aria-label="Preview"><header><strong>Preview</strong><button id="reload">Run again</button><button id="close-preview">Close</button></header><iframe id="stage" sandbox="allow-scripts" title="Preview of the page the model wrote"></iframe></section>
+<dialog id="settings"><form method="dialog">
+  <h2>Settings</h2>
+  <label for="system">Instructions for every chat</label>
+  <textarea id="system" rows="5" placeholder="For example: answer briefly, and use Python for code."></textarea>
+  <label for="temp">Creativity <output id="temp-out"></output></label>
+  <input id="temp" type="range" min="0" max="1.5" step="0.1">
+  <label for="ctx">How much of the chat it can remember</label>
+  <select id="ctx"><option value="4096">Short, uses the least memory</option><option value="8192">Normal</option><option value="16384">Long</option><option value="32768">Very long, uses the most memory</option></select>
+  <div class="row"><button class="solid">Done</button><button type="button" id="wipe" class="danger">Delete all chats</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<div id="drop" hidden>Drop files to add them</div>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
